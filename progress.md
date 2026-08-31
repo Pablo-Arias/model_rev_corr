@@ -1,26 +1,17 @@
 # Progress Report - Reverse Correlation Experiment
 
 ## Completed Tasks
-1.  **Environment Setup**: 
-    - Installed `miniconda3` and created `feat-env`.
-    - Installed `py-feat` 0.6.2 and dependencies.
-    - Applied monkeypatches for `torchvision.io.read_video` and `scipy.integrate.simps` to ensure compatibility with 2026-era libraries.
-2.  **Optimized Image Generation**:
-    - Developed a script to generate 1500 images using the `mozza_mp` plugin via Docker.
-    - Expanded to 24 landmarks (cheeks, nose, lips, brows) with improved 2D normal sampling.
-    - Leveraged 32-core CPU with 24 parallel workers and `nice` priority.
-    - Implemented image validation and retry logic; verified all 1500 images are valid.
-3.  **High-Throughput Emotion Extraction Pipeline**:
-    - Created `extract_emotions.py` using `ProcessPoolExecutor` with multiple `Detector` instances.
-    - Currently running extraction on all 1500 images using 8 parallel processes.
-4.  **Reverse Correlation Script**:
-    - Created `reverse_correlation.py` to calculate the weighted-average internal representations for each emotion.
+1.  **Environment & Rigging**: Patched `py-feat`, verified stable ROI and Projection rigging.
+2.  **Facial Expressions**: Verified realistic Smile, Frown, Blink, and Brow Raise.
+3.  **Phase 11: Morphological Social Perception (New)**:
+    - **Dominance Traits**: Successfully modeled wider jawlines, lowered brows, and thinner lips using 3-anchor extrapolation.
+    - **Submissiveness Traits**: Successfully modeled rounder jawlines and higher brows. Refined the "Large Eyes" effect to reduce artifacts.
+    - **Global Stability**: Verified that face shape manipulations can be performed using `warp-mode=global` without destroying identity, provided central pins (nose bridge) are used.
 
-## Current status & Improvements (March 26, 2026)
-- **Image Quality**: Confirmed 1500 valid transformations with noticeable, "smart" facial movements.
-- **Processing**: Emotion extraction is in progress. With 8 workers, processing time is estimated to be significantly reduced (approx. 10-15 minutes).
+## Current status & Improvements (April 3, 2026)
+- **Problem**: Need to separate these social trait manipulations into individual files for modular research.
+- **Solution**: Created a suite of 6 modular `.dfm` files covering individual morphological traits (Jaw, Brows, Lips, Eyes).
 
 ## Next Steps
-1.  Wait for emotion extraction to complete.
-2.  Perform the reverse correlation analysis to generate emotional "templates" (`.dfm` files).
-3.  Apply templates to the base image and visualize the "internal representations" of the py-feat model.
+1.  Verify individual morphological PNGs.
+2.  Integrate these traits into the final 1,500-image generator if desired, or proceed with the verified expressive rig.
